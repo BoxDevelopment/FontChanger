@@ -1,0 +1,27 @@
+{
+  "md5": "71002e8edf7213cbeb28c6af5f67385f",
+  "sha2": "30baf5d743c4d113ec067dee975aa7511cf72fc0",
+  "sha256": "de30d82a754dc37567185cec32a6b9b429bc37bd7f12364143699fd7d65ab949",
+  "contents": {
+    "classes": {
+      "classes/module-info.class": {
+        "ver": 66,
+        "acc": 32768,
+        "nme": "module-info",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/Deprecated;",
+            "vals": [
+              "since",
+              "22",
+              "forRemoval",
+              true
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

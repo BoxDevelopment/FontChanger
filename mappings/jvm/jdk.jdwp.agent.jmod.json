@@ -1,0 +1,16 @@
+{
+  "md5": "0f624677eb4c368b64618a4a5778860c",
+  "sha2": "7f8395be1b2c09c6b13cd7b0c57c4476ea92b551",
+  "sha256": "166618b918a6f05f6d25f612943e624266cf37f91d733fda2ce5f7994831f463",
+  "contents": {
+    "classes": {
+      "classes/module-info.class": {
+        "ver": 66,
+        "acc": 32768,
+        "nme": "module-info",
+        "mthds": [],
+        "flds": []
+      }
+    }
+  }
+}

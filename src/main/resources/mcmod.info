@@ -1,0 +1,16 @@
+[
+{
+  "modid": "fontchanger",
+  "name": "FontChanger",
+  "description": "Custom HUD font changer for Forge 1.8.9.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["YourName"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
