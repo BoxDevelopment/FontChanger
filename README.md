@@ -24,3 +24,4 @@ Contribute if you want, I'll accept useful pull requests
 Coded with Claude
 Skidded from Raven BS (with consent!)
 
+<img width="728" height="211" alt="consent" src="https://github.com/user-attachments/assets/fecd2d41-0f9b-43c0-a809-94c5bd502975" />
