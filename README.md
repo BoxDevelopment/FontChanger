@@ -4,12 +4,19 @@ Font changer for strings that begin with a prefix
 
 ## What this mod includes
 - In-game commands:
+  - `/fontchange` (or `/fontname`) to open the in-game config UI
+  - `/fontchange open` (or `/fontname open`) to open the in-game config UI
   - `/fontchange list` (or `/fontname list`) to show available fonts
   - `/fontchange change <font>` (or `/fontname change <font>`) to switch the global HUD custom font
   - `/fontchange toggle` to globally enable/disable all custom font behavior
-  - `/fontchange save` to persist current global toggle + selected font to disk
-  - `/fontchange status` to view current global toggle + selected font
+  - `/fontchange save` to persist current global toggle + selected font + font scale to disk
+  - `/fontchange status` to view current global toggle + selected font + font scale
   - `change` and `toggle` also auto-save, and saved values are auto-loaded on relaunch
+- In-game config UI:
+  - Open with `/fontchange`
+  - Change global enable/disable, selected font, and font scale
+  - Font selection list is populated from `.minecraft\FontChanger\fonts`
+  - Each list entry is previewed using its own native font renderer when available
 
 ## Custom font HUD text
 - Put your `.ttf` or `.otf` files in `.minecraft\FontChanger\fonts`

@@ -14,6 +14,7 @@ import java.util.Properties;
 public final class ModSettings {
     private static final String KEY_GLOBAL_ENABLED = "globalEnabled";
     private static final String KEY_FONT_FAMILY = "fontFamily";
+    private static final String KEY_FONT_SCALE = "fontScale";
     private static final String SETTINGS_FILENAME = "settings.properties";
 
     private ModSettings() {
@@ -47,9 +48,20 @@ public final class ModSettings {
         if (resolvedFont == null) {
             Main.LOG.warn("Saved font '{}' was not found. Falling back to Minecraft.", fontFamily);
             HudTextFeature.FONT_FAMILY = "Minecraft";
+        } else {
+            HudTextFeature.FONT_FAMILY = resolvedFont;
+        }
+
+        String fontScale = properties.getProperty(KEY_FONT_SCALE);
+        if (fontScale == null) {
             return;
         }
-        HudTextFeature.FONT_FAMILY = resolvedFont;
+
+        try {
+            HudTextFeature.FONT_SCALE = clampScale(Float.parseFloat(fontScale));
+        } catch (NumberFormatException e) {
+            Main.LOG.warn("Invalid saved font scale '{}'. Keeping default value.", fontScale);
+        }
     }
 
     public static boolean save() {
@@ -63,6 +75,7 @@ public final class ModSettings {
         Properties properties = new Properties();
         properties.setProperty(KEY_GLOBAL_ENABLED, Boolean.toString(HudTextFeature.isGloballyEnabled()));
         properties.setProperty(KEY_FONT_FAMILY, HudTextFeature.FONT_FAMILY == null ? "Minecraft" : HudTextFeature.FONT_FAMILY);
+        properties.setProperty(KEY_FONT_SCALE, Float.toString(clampScale(HudTextFeature.FONT_SCALE)));
 
         try (FileOutputStream outputStream = new FileOutputStream(settingsFile)) {
             properties.store(outputStream, "FontChanger settings");
@@ -74,7 +87,13 @@ public final class ModSettings {
     }
 
     private static File getSettingsFile() {
-        File modFolder = new File(Minecraft.getMinecraft().mcDataDir, Main.DATA_FOLDER_NAME);
+        Minecraft minecraft = Minecraft.getMinecraft();
+        File dataDir = minecraft != null && minecraft.mcDataDir != null ? minecraft.mcDataDir : new File(".");
+        File modFolder = new File(dataDir, Main.DATA_FOLDER_NAME);
         return new File(modFolder, SETTINGS_FILENAME);
+    }
+
+    private static float clampScale(float value) {
+        return Math.max(0.5f, Math.min(2.0f, value));
     }
 }

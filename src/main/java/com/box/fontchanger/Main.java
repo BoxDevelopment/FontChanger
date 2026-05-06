@@ -19,6 +19,7 @@ public class Main {
     public static final String VERSION = "1.0.0";
     public static final String DATA_FOLDER_NAME = "FontChanger";
     public static final Logger LOG = LogManager.getLogger(MOD_NAME);
+    public static volatile boolean guiRequested = false;
 
     @EventHandler
     public void init(FMLInitializationEvent event) {

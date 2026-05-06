@@ -22,7 +22,6 @@ public final class FontManager {
     private static final String MINECRAFT = "Minecraft";
     private static final int MAX_CACHED_RENDERERS = 512;
     private static final float DEFAULT_HUD_FONT_SIZE = 10.0f;
-    private static final File FONT_FOLDER = new File(Minecraft.getMinecraft().mcDataDir, Main.DATA_FOLDER_NAME + File.separator + "fonts");
 
     private static final Map<String, FontEntry> CUSTOM_FONT_MAP = new ConcurrentHashMap<String, FontEntry>();
     private static final Map<String, Font> BASE_FONT_CACHE = new ConcurrentHashMap<String, Font>();
@@ -104,7 +103,7 @@ public final class FontManager {
         ensureFontFolderExists();
         CUSTOM_FONT_MAP.clear();
 
-        File[] files = FONT_FOLDER.listFiles();
+        File[] files = getFontFolder().listFiles();
         if (files == null) {
             return;
         }
@@ -236,9 +235,16 @@ public final class FontManager {
     }
 
     private static void ensureFontFolderExists() {
-        if (!FONT_FOLDER.exists() && !FONT_FOLDER.mkdirs()) {
-            Main.LOG.error("Failed to create font folder: {}", FONT_FOLDER.getAbsolutePath());
+        File fontFolder = getFontFolder();
+        if (!fontFolder.exists() && !fontFolder.mkdirs()) {
+            Main.LOG.error("Failed to create font folder: {}", fontFolder.getAbsolutePath());
         }
+    }
+
+    private static File getFontFolder() {
+        Minecraft minecraft = Minecraft.getMinecraft();
+        File dataDir = minecraft != null && minecraft.mcDataDir != null ? minecraft.mcDataDir : new File(".");
+        return new File(dataDir, Main.DATA_FOLDER_NAME + File.separator + "fonts");
     }
 
     private static final class FontEntry {

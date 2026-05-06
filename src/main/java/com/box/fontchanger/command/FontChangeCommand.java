@@ -1,5 +1,6 @@
 package com.box.fontchanger.command;
 
+import com.box.fontchanger.Main;
 import com.box.fontchanger.config.ModSettings;
 import com.box.fontchanger.font.FontManager;
 import com.box.fontchanger.hud.HudTextFeature;
@@ -27,17 +28,22 @@ public final class FontChangeCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/fontchange list | change <font> | toggle | save | status";
+        return "/fontchange [open|list|change <font>|toggle|save|status]";
     }
 
     @Override
     public void processCommand(ICommandSender sender, String[] args) {
         if (args.length == 0) {
-            sendHelp(sender, EnumChatFormatting.YELLOW + "Missing subcommand.");
+            openGui(sender);
             return;
         }
 
         String action = args[0].toLowerCase(Locale.ROOT);
+        if ("open".equals(action) || "gui".equals(action)) {
+            openGui(sender);
+            return;
+        }
+
         if ("list".equals(action)) {
             handleList(sender);
             return;
@@ -79,7 +85,7 @@ public final class FontChangeCommand extends CommandBase {
     @Override
     public List<String> addTabCompletionOptions(ICommandSender sender, String[] args, BlockPos pos) {
         if (args.length == 1) {
-            return getListOfStringsMatchingLastWord(args, "list", "change", "toggle", "save", "status");
+            return getListOfStringsMatchingLastWord(args, "open", "gui", "list", "change", "toggle", "save", "status");
         }
 
         if (args.length >= 2 && "change".equalsIgnoreCase(args[0])) {
@@ -146,14 +152,22 @@ public final class FontChangeCommand extends CommandBase {
         sendMessage(sender, EnumChatFormatting.GREEN + "Saved: "
                 + EnumChatFormatting.WHITE + "enabled=" + HudTextFeature.isGloballyEnabled()
                 + EnumChatFormatting.GRAY + ", "
-                + EnumChatFormatting.WHITE + "font=" + HudTextFeature.FONT_FAMILY);
+                + EnumChatFormatting.WHITE + "font=" + HudTextFeature.FONT_FAMILY
+                + EnumChatFormatting.GRAY + ", "
+                + EnumChatFormatting.WHITE + "scale=" + HudTextFeature.FONT_SCALE);
     }
 
     private static void handleStatus(ICommandSender sender) {
         sendMessage(sender, EnumChatFormatting.GREEN + "Current settings: "
                 + EnumChatFormatting.WHITE + "enabled=" + HudTextFeature.isGloballyEnabled()
                 + EnumChatFormatting.GRAY + ", "
-                + EnumChatFormatting.WHITE + "font=" + HudTextFeature.FONT_FAMILY);
+                + EnumChatFormatting.WHITE + "font=" + HudTextFeature.FONT_FAMILY
+                + EnumChatFormatting.GRAY + ", "
+                + EnumChatFormatting.WHITE + "scale=" + HudTextFeature.FONT_SCALE);
+    }
+
+    private static void openGui(ICommandSender sender) {
+        Main.guiRequested = true;
     }
 
     private static String joinArgs(String[] args, int start) {
@@ -174,10 +188,12 @@ public final class FontChangeCommand extends CommandBase {
     private static void sendHelp(ICommandSender sender, String reason) {
         sendMessage(sender, reason);
         sendMessage(sender, EnumChatFormatting.GOLD + "========== FontChange Help ==========");
+        sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange" + EnumChatFormatting.GRAY + " - Open the config UI");
+        sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange open" + EnumChatFormatting.GRAY + " - Open the config UI");
         sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange list" + EnumChatFormatting.GRAY + " - List available fonts");
         sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange change <font>" + EnumChatFormatting.GRAY + " - Change active font");
         sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange toggle" + EnumChatFormatting.GRAY + " - Enable/disable mod globally");
-        sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange save" + EnumChatFormatting.GRAY + " - Save current toggle + font");
+        sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange save" + EnumChatFormatting.GRAY + " - Save current toggle + font + scale");
         sendMessage(sender, EnumChatFormatting.AQUA + "/fontchange status" + EnumChatFormatting.GRAY + " - Show current settings");
         sendMessage(sender, EnumChatFormatting.DARK_GRAY + "Aliases: /fontname ...");
         sendMessage(sender, EnumChatFormatting.DARK_GRAY + "Example: /fontchange change Minecraft");
