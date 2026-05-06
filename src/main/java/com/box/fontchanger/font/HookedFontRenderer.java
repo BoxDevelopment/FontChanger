@@ -7,7 +7,6 @@ import net.minecraft.client.settings.GameSettings;
 import net.minecraft.util.ResourceLocation;
 
 public final class HookedFontRenderer extends FontRenderer {
-    private static final String CUSTOM_FONT_PREFIX = "{f}";
     private static final ThreadLocal<Boolean> RENDERING_CUSTOM_TEXT = new ThreadLocal<Boolean>() {
         @Override
         protected Boolean initialValue() {
@@ -32,11 +31,15 @@ public final class HookedFontRenderer extends FontRenderer {
             return drawVanilla(text, x, y, color, dropShadow);
         }
 
-        String output = stripCustomPrefix(text);
+        HudTextFeature.FontPrefixMatch match = HudTextFeature.findPrefixMatch(text);
+        if (match == null || FontManager.isMinecraftFont(match.fontFamily)) {
+            return drawVanilla(text, x, y, color, dropShadow);
+        }
+
         RENDERING_CUSTOM_TEXT.set(Boolean.TRUE);
         try {
-            RavenFontRenderer renderer = FontManager.getHudRenderer(HudTextFeature.FONT_FAMILY, HudTextFeature.FONT_SCALE);
-            return renderer.drawString(output, x, y, color, dropShadow);
+            RavenFontRenderer renderer = FontManager.getHudRenderer(match.fontFamily, HudTextFeature.FONT_SCALE);
+            return renderer.drawString(match.strippedText, x, y, color, dropShadow);
         } finally {
             RENDERING_CUSTOM_TEXT.set(Boolean.FALSE);
         }
@@ -59,9 +62,11 @@ public final class HookedFontRenderer extends FontRenderer {
         }
 
         if (shouldUseCustomFont(text)) {
-            String output = stripCustomPrefix(text);
-            RavenFontRenderer renderer = FontManager.getHudRenderer(HudTextFeature.FONT_FAMILY, HudTextFeature.FONT_SCALE);
-            return renderer.getStringWidth(output);
+            HudTextFeature.FontPrefixMatch match = HudTextFeature.findPrefixMatch(text);
+            if (match != null && !FontManager.isMinecraftFont(match.fontFamily)) {
+                RavenFontRenderer renderer = FontManager.getHudRenderer(match.fontFamily, HudTextFeature.FONT_SCALE);
+                return renderer.getStringWidth(match.strippedText);
+            }
         }
 
         return drawVanillaWidth(text);
@@ -82,13 +87,10 @@ public final class HookedFontRenderer extends FontRenderer {
     }
 
     private static boolean shouldUseCustomFont(String text) {
+        HudTextFeature.FontPrefixMatch match = HudTextFeature.findPrefixMatch(text);
         return HudTextFeature.isGloballyEnabled()
                 && !RENDERING_CUSTOM_TEXT.get()
-                && !FontManager.isMinecraftFont(HudTextFeature.FONT_FAMILY)
-                && text.startsWith(CUSTOM_FONT_PREFIX);
-    }
-
-    private static String stripCustomPrefix(String text) {
-        return text.substring(CUSTOM_FONT_PREFIX.length());
+                && match != null
+                && !FontManager.isMinecraftFont(match.fontFamily);
     }
 }

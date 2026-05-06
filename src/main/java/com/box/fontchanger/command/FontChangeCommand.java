@@ -124,6 +124,7 @@ public final class FontChangeCommand extends CommandBase {
         }
 
         HudTextFeature.FONT_FAMILY = matched;
+        HudTextFeature.setFontForPrefix(HudTextFeature.DEFAULT_PREFIX, matched);
         if (!ModSettings.save()) {
             sendMessage(sender, EnumChatFormatting.RED + "HUD font changed, but saving failed.");
             return;

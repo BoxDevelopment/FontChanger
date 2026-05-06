@@ -14,7 +14,9 @@ Font changer for strings that begin with a prefix
   - `change` and `toggle` also auto-save, and saved values are auto-loaded on relaunch
 - In-game config UI:
   - Open with `/fontchange`
-  - Change global enable/disable, selected font, and font scale
+  - Change global enable/disable and font scale
+  - Manage custom prefixes in a left-side prefix list
+  - Add new prefixes from the UI and assign each prefix to a font
   - Font selection list is populated from `.minecraft\FontChanger\fonts`
   - Each list entry is previewed using its own native font renderer when available
 
@@ -22,8 +24,9 @@ Font changer for strings that begin with a prefix
 - Put your `.ttf` or `.otf` files in `.minecraft\FontChanger\fonts`
 - The selected font can override global HUD text rendering (including other mods) via `Minecraft.fontRendererObj`
 - Chat rendering is excluded (chat HUD + chat screen keep vanilla font, (unless you are typing?? then it appears in that chatbox)
-- Only strings that start with `{f}` use the custom font (the prefix is stripped before rendering)
-- Width behavior: only strings with a `{f}` prefix use custom font metrics; all unprefixed text keeps vanilla width handling
+- Any configured prefix can use custom font rendering (prefix is stripped before rendering)
+- Default legacy prefix `{f}` is still present and configurable
+- Width behavior: only strings with configured prefixes use custom font metrics; all unprefixed text keeps vanilla width handling
 
 
 Contribute if you want, I'll accept useful pull requests

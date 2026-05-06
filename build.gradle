@@ -33,7 +33,7 @@ compileJava {
     options.encoding = 'UTF-8'
 }
 
-version = "1.0.0"
+version = "1.1.0"
 group= "com.example.fontchanger" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = "FontChanger"
 
